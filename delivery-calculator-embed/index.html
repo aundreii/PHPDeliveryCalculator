@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample Delivery Fee Calculator for Internship</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+    <header class="title-bar">
+        <h1>Sample Delivery Fee Calculator for Internship</h1>
+        <div class="window-controls" aria-hidden="true">
+            <span>_</span>
+            <span>□</span>
+            <span>×</span>
+        </div>
+    </header>
+    <p class="intro">Estimate a parcel delivery cost from its dimensions, weight, and your carrier's rate.</p>
+
+    <section class="panel" aria-label="Delivery cost calculator">
+        <div id="feedback" aria-live="polite"></div>
+        <form novalidate>
+            <h2 class="section-title">Box measurements</h2>
+            <div class="grid dimensions">
+                <div class="field">
+                    <label for="length">Length (<span class="dimension-label">cm</span>)</label>
+                    <input id="length" name="length" type="number" min="0.01" step="any" required value="40">
+                </div>
+                <div class="field">
+                    <label for="width">Width (<span class="dimension-label">cm</span>)</label>
+                    <input id="width" name="width" type="number" min="0.01" step="any" required value="30">
+                </div>
+                <div class="field">
+                    <label for="height">Height (<span class="dimension-label">cm</span>)</label>
+                    <input id="height" name="height" type="number" min="0.01" step="any" required value="20">
+                </div>
+            </div>
+            <div class="grid" style="margin-top: 16px">
+                <div class="field">
+                    <label for="dimension_unit">Dimension unit</label>
+                    <select id="dimension_unit" name="dimension_unit">
+                        <option value="cm" selected>Centimeters (cm)</option>
+                        <option value="in">Inches (in)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="actual_weight">Actual weight (optional)</label>
+                    <input id="actual_weight" name="actual_weight" type="number" min="0.01" step="any" placeholder="Leave blank if unknown" aria-describedby="actual_weight-help">
+                    <p class="subtext" id="actual_weight-help">When provided, the heavier of actual and volumetric weight is used.</p>
+                </div>
+                <div class="field">
+                    <label for="weight_unit">Actual weight unit</label>
+                    <select id="weight_unit" name="weight_unit">
+                        <option value="kg" selected>Kilograms (kg)</option>
+                        <option value="lb">Pounds (lb)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+            <h2 class="section-title">Rate settings</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="divisor">Volumetric divisor (cm³ per kg)</label>
+                    <input id="divisor" name="divisor" type="number" min="1" step="any" required value="5000" aria-describedby="divisor-help">
+                    <p class="subtext" id="divisor-help">A common air-shipping divisor is 5000. Check your carrier's rate rules.</p>
+                </div>
+                <div class="field">
+                    <label for="rate">Delivery rate per kg</label>
+                    <input id="rate" name="rate" type="number" min="0" step="any" required value="4">
+                </div>
+                <div class="field">
+                    <label for="currency">Currency</label>
+                    <select id="currency" name="currency">
+                        <option value="USD" selected>USD</option>
+                        <option value="CAD">CAD</option>
+                        <option value="AUD">AUD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="INR">INR</option>
+                        <option value="PHP">PHP</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button">Calculate delivery cost</button>
+            <p class="footnote">Estimate formula: length × width × height ÷ volumetric divisor = volumetric weight. The higher of volumetric and actual weight (if entered) is multiplied by your rate. Carrier rounding, minimum charges, and surcharges are not included.</p>
+        </form>
+    </section>
+</main>
+<script src="assets/script.js"></script>
+</body>
+</html>

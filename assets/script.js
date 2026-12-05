@@ -50,8 +50,7 @@ function showAlert() {
     feedback.append(alert);
 }
 
-function calculate(event) {
-    event.preventDefault();
+function calculate() {
     clearFeedback();
 
     const values = Object.fromEntries(new FormData(form).entries());
@@ -132,4 +131,10 @@ function calculate(event) {
     feedback.append(result);
 }
 
-form.addEventListener('submit', calculate);
+form.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
+        event.preventDefault();
+        calculate();
+    }
+});
+form.querySelector('button').addEventListener('click', calculate);
